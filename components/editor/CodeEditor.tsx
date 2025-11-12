@@ -89,7 +89,7 @@ export function CodeEditor({ isOpen, component, onClose, onSave }: CodeEditorPro
       <div className="flex flex-col h-full p-6">
         {/* Component Name */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Component Name
           </label>
           <Input
@@ -105,13 +105,13 @@ export function CodeEditor({ isOpen, component, onClose, onSave }: CodeEditorPro
           <div className="flex flex-col overflow-hidden">
             {/* HTML Editor */}
             <div className="flex flex-col flex-1 min-h-0">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 HTML
               </label>
               <textarea
                 value={html}
                 onChange={(e) => handleHtmlChange(e.target.value)}
-                className="flex-1 font-mono text-sm p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                className="flex-1 font-mono text-sm p-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                 placeholder="Enter HTML content..."
                 spellCheck={false}
               />
@@ -119,13 +119,13 @@ export function CodeEditor({ isOpen, component, onClose, onSave }: CodeEditorPro
 
             {/* CSS Editor */}
             <div className="flex flex-col flex-1 min-h-0 mt-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 CSS
               </label>
               <textarea
                 value={css}
                 onChange={(e) => handleCssChange(e.target.value)}
-                className="flex-1 font-mono text-sm p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                className="flex-1 font-mono text-sm p-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                 placeholder="Enter CSS styles..."
                 spellCheck={false}
               />
@@ -134,10 +134,10 @@ export function CodeEditor({ isOpen, component, onClose, onSave }: CodeEditorPro
 
           {/* Right Side - Live Preview */}
           <div className="flex flex-col overflow-hidden">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Live Preview
             </label>
-            <div className="flex-1 border border-gray-300 rounded-md overflow-auto bg-white">
+            <div className="flex-1 border border-gray-300 dark:border-gray-600 rounded-md overflow-auto bg-white dark:bg-gray-800">
               <iframe
                 className="w-full h-full border-none"
                 sandbox="allow-scripts allow-same-origin"
@@ -148,7 +148,7 @@ export function CodeEditor({ isOpen, component, onClose, onSave }: CodeEditorPro
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-2 pt-6 mt-4 border-t border-gray-200">
+        <div className="flex justify-end gap-2 pt-6 mt-4 border-t border-gray-200 dark:border-gray-700">
           <Button onClick={handleCancel} variant="secondary">
             Cancel
           </Button>

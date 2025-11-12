@@ -61,7 +61,7 @@ export function ComponentPreview({
     return (
       <div className="flex items-center justify-center h-full">
         <div className="text-center">
-          <div className="text-gray-400 mb-2">
+          <div className="text-gray-400 dark:text-gray-600 mb-2">
             <svg
               className="w-24 h-24 mx-auto"
               fill="none"
@@ -76,10 +76,10 @@ export function ComponentPreview({
               />
             </svg>
           </div>
-          <h3 className="text-lg font-medium text-gray-700 mb-1">
+          <h3 className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-1">
             No component selected
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Select a component from the sidebar or create a new one
           </p>
         </div>
@@ -90,7 +90,7 @@ export function ComponentPreview({
   return (
     <div className="flex items-center justify-center h-full">
       <div
-        className="bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200 transition-transform"
+        className="bg-white dark:bg-gray-800 shadow-lg rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 transition-transform"
         style={{
           transform: `scale(${zoom / 100})`,
           transformOrigin: 'center',

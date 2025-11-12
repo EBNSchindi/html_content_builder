@@ -36,10 +36,10 @@ export function DeleteConfirmModal({
             <AlertTriangle className="w-6 h-6 text-red-600" />
           </div>
           <div>
-            <p className="text-sm text-gray-900 font-medium">
+            <p className="text-sm text-gray-900 dark:text-gray-100 font-medium">
               Delete <span className="font-semibold text-red-600">{componentName}</span>?
             </p>
-            <p className="text-sm text-gray-600 mt-2">
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
               This action cannot be undone. The component and all its data will be permanently
               removed from your project.
             </p>
@@ -47,7 +47,7 @@ export function DeleteConfirmModal({
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-2 pt-4 border-t border-gray-200">
+        <div className="flex justify-end gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
           <Button onClick={onClose} variant="secondary">
             Cancel
           </Button>

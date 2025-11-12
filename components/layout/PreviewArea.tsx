@@ -37,7 +37,7 @@ export function PreviewArea({
   }
 
   return (
-    <div className="flex-1 h-full flex flex-col bg-gray-50">
+    <div className="flex-1 h-full flex flex-col bg-gray-50 dark:bg-gray-900">
       {/* Controls */}
       <PreviewControls
         component={selectedComponent}

@@ -47,21 +47,21 @@ export function PreviewControls({
   };
 
   return (
-    <div className="border-b border-gray-200 bg-white px-4 py-3 flex items-center justify-between">
+    <div className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-gray-900">{component.name}</h2>
+          <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">{component.name}</h2>
           <button
             onClick={onToggleFavorite}
-            className="p-1 rounded hover:bg-gray-100 transition-colors"
+            className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             aria-label="Toggle favorite"
           >
             <Star
-              className={cn('w-4 h-4', isFavorite ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400')}
+              className={cn('w-4 h-4', isFavorite ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500')}
             />
           </button>
         </div>
-        <div className="h-4 w-px bg-gray-300" />
+        <div className="h-4 w-px bg-gray-300 dark:bg-gray-600" />
         <Button onClick={onEdit} variant="secondary" size="sm">
           <Edit3 className="w-4 h-4 mr-2" />
           Edit
@@ -83,12 +83,12 @@ export function PreviewControls({
       <div className="flex items-center gap-4">
         {/* Background Color Picker */}
         <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-600">Background:</span>
+          <span className="text-sm text-gray-600 dark:text-gray-300">Background:</span>
           <input
             type="color"
             value={backgroundColor}
             onChange={(e) => onBackgroundColorChange(e.target.value)}
-            className="w-8 h-8 rounded border border-gray-300 cursor-pointer"
+            className="w-8 h-8 rounded border border-gray-300 dark:border-gray-600 cursor-pointer"
           />
         </div>
 
@@ -103,7 +103,7 @@ export function PreviewControls({
           >
             <ZoomOut className="w-4 h-4" />
           </Button>
-          <span className="text-sm font-medium text-gray-700 min-w-[60px] text-center">
+          <span className="text-sm font-medium text-gray-700 dark:text-gray-300 min-w-[60px] text-center">
             {zoom}%
           </span>
           <Button
