@@ -19,21 +19,21 @@ export function NewComponentModal({
   onCreateComponent,
 }: NewComponentModalProps) {
   const [name, setName] = useState('');
-  const [selectedTemplate, setSelectedTemplate] = useState<string>('blank');
+  const [selectedTemplate, setSelectedTemplate] = useState<string>('Blank Canvas');
 
   const handleCreate = () => {
     const template = DEFAULT_TEMPLATES.find((t) => t.name === selectedTemplate);
     if (template && name.trim()) {
       onCreateComponent(name, template);
       setName('');
-      setSelectedTemplate('blank');
+      setSelectedTemplate('Blank Canvas');
       onClose();
     }
   };
 
   const handleClose = () => {
     setName('');
-    setSelectedTemplate('blank');
+    setSelectedTemplate('Blank Canvas');
     onClose();
   };
 
@@ -88,7 +88,7 @@ export function NewComponentModal({
         </div>
 
         {/* Template Preview */}
-        {selectedTemplate !== 'blank' && selectedTemplateObj && (
+        {selectedTemplateObj && (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Preview
