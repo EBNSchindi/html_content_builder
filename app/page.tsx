@@ -7,11 +7,13 @@ import { CodeEditor } from '@/components/editor/CodeEditor';
 import { NewComponentModal } from '@/components/modals/NewComponentModal';
 import { DeleteConfirmModal } from '@/components/modals/DeleteConfirmModal';
 import { ProjectTreeContext } from '@/components/sidebar/ProjectTree';
+import ComponentLibrary from '@/components/library/ComponentLibrary';
 import { useComponents } from '@/lib/hooks/useComponents';
 import { useLocalStorage } from '@/lib/hooks/useLocalStorage';
 import { STORAGE_KEYS } from '@/lib/storage/storageKeys';
 import { exportComponentToPng } from '@/lib/utils/export';
 import type { AppState, ComponentTemplate } from '@/types';
+import type { ComponentTemplate as LibraryTemplate } from '@/constants/componentLibraryTemplates';
 
 const DEFAULT_APP_STATE: AppState = {
   selectedComponentId: null,
@@ -113,6 +115,24 @@ export default function Home() {
     }
   };
 
+  // Handle template selection from library
+  const handleSelectLibraryTemplate = (template: LibraryTemplate) => {
+    const newComponent = createComponent(
+      template.name,
+      template.html,
+      template.css
+    );
+
+    // Update with additional properties
+    updateComponent(newComponent.id, {
+      width: template.width || 800,
+      height: template.height || 600,
+      category: template.category,
+    });
+
+    updateAppState({ selectedComponentId: newComponent.id });
+  };
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -194,6 +214,9 @@ export default function Home() {
           onDuplicate={handleDuplicateComponent}
           onToggleFavorite={handleToggleFavorite}
         />
+
+        {/* Component Library */}
+        <ComponentLibrary onSelectTemplate={handleSelectLibraryTemplate} />
 
         {/* Modals */}
         <NewComponentModal
