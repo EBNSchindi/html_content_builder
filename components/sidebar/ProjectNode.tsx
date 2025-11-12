@@ -22,28 +22,38 @@ export function ComponentNode({
   return (
     <div
       className={cn(
-        'group flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors',
-        'hover:bg-sidebar-hover',
-        isSelected && 'bg-sidebar-selected'
+        'group flex items-center gap-3 px-3 py-2.5 mx-1 cursor-pointer transition-all duration-200',
+        'rounded-lg hover:bg-sidebar-hover hover:shadow-sm',
+        isSelected && 'bg-sidebar-selected border-l-2 border-primary-500 shadow-sm'
       )}
       onClick={onSelect}
     >
-      <FileCode className="w-4 h-4 text-gray-500 flex-shrink-0" />
-      <span className="flex-1 text-sm text-gray-700 truncate">{component.name}</span>
+      <div className={cn(
+        'p-1.5 rounded-md transition-all duration-200',
+        isSelected ? 'bg-primary-100 text-primary-600' : 'bg-gray-100 text-gray-500 group-hover:bg-primary-50 group-hover:text-primary-500'
+      )}>
+        <FileCode className="w-4 h-4 flex-shrink-0" />
+      </div>
+      <span className={cn(
+        'flex-1 text-sm truncate transition-colors',
+        isSelected ? 'text-gray-900 font-semibold' : 'text-gray-700 font-medium'
+      )}>
+        {component.name}
+      </span>
       <button
         onClick={(e) => {
           e.stopPropagation();
           onToggleFavorite();
         }}
         className={cn(
-          'p-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity',
+          'p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 active:scale-95',
           isFavorite && 'opacity-100'
         )}
       >
         <Star
           className={cn(
-            'w-3.5 h-3.5',
-            isFavorite ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400'
+            'w-4 h-4',
+            isFavorite ? 'fill-amber-400 text-amber-400' : 'text-gray-400 hover:text-amber-400'
           )}
         />
       </button>
@@ -62,20 +72,24 @@ export function FolderNode({ folder, isExpanded, onToggle, children }: FolderNod
   return (
     <div>
       <div
-        className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-sidebar-hover transition-colors"
+        className="flex items-center gap-3 px-3 py-2.5 mx-1 cursor-pointer hover:bg-sidebar-hover rounded-lg transition-all duration-200 group"
         onClick={onToggle}
       >
-        {isExpanded ? (
-          <ChevronDown className="w-4 h-4 text-gray-500 flex-shrink-0" />
-        ) : (
-          <ChevronRight className="w-4 h-4 text-gray-500 flex-shrink-0" />
-        )}
-        <Folder className="w-4 h-4 text-gray-500 flex-shrink-0" />
-        <span className="flex-1 text-sm font-medium text-gray-700 truncate">
+        <div className="transition-transform duration-200">
+          {isExpanded ? (
+            <ChevronDown className="w-4 h-4 text-gray-500 flex-shrink-0" />
+          ) : (
+            <ChevronRight className="w-4 h-4 text-gray-500 flex-shrink-0" />
+          )}
+        </div>
+        <div className="p-1.5 rounded-md bg-amber-100 text-amber-600 group-hover:bg-amber-200 transition-all duration-200">
+          <Folder className="w-4 h-4 flex-shrink-0" />
+        </div>
+        <span className="flex-1 text-sm font-semibold text-gray-700 truncate group-hover:text-gray-900 transition-colors">
           {folder.name}
         </span>
       </div>
-      {isExpanded && <div className="pl-4">{children}</div>}
+      {isExpanded && <div className="pl-4 mt-1">{children}</div>}
     </div>
   );
 }

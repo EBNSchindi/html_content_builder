@@ -37,7 +37,7 @@ export function PreviewArea({
   }
 
   return (
-    <div className="flex-1 h-full flex flex-col bg-gray-50">
+    <div className="flex-1 h-full flex flex-col bg-gradient-to-br from-gray-50 to-gray-100/50">
       {/* Controls */}
       <PreviewControls
         component={selectedComponent}
@@ -53,7 +53,7 @@ export function PreviewArea({
         onToggleFavorite={onToggleFavorite}
       />
 
-      {/* Preview */}
+      {/* Preview with modern styling */}
       <div className="flex-1 overflow-auto p-8">
         <ComponentPreview
           component={selectedComponent}
